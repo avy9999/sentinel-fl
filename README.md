@@ -51,6 +51,7 @@ Open the Vite URL shown in the terminal. Use the console to start plaintext or C
 py -3.10 -m backend.experiments.run_experiment --rounds 3
 py -3.10 -m backend.experiments.run_experiment --encrypted --rounds 3
 py -3.10 -m backend.experiments.run_experiment --encrypted --partition noniid --rounds 3
+py -3.10 -m backend.experiments.run_experiment --encrypted --partition noniid --rounds 3 --source C:\data\NSL-KDD --dataset nsl-kdd
 ```
 
 ## Real benchmark datasets
@@ -87,4 +88,4 @@ Dataset acquisition is not automated because source mirrors, versions and licens
 
 ## Security boundary
 
-This prototype demonstrates confidential encrypted aggregation only under a carefully documented key arrangement. The CKKS secret key is not given to the centralized aggregation server in the encrypted workflow. It does not provide poisoning resistance, integrity guarantees, or complete privacy against every final-model inference attack.
+This prototype demonstrates confidential encrypted aggregation under a public/secret key separation. In CKKS mode, clients encrypt pre-weighted updates with `N/2`-slot chunks and the aggregation server operates strictly on a public-only TenSEAL context (`server_context`, stripped of the secret key). It does not provide poisoning resistance, threshold/DKG key distribution, or complete privacy against every final-model inference attack.
